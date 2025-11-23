@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { motion as Motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import Background from "./components/Background";
+import Header from "./components/Header";
+import QuestionInput from "./components/QuestionInput";
+import AnswerDisplay from "./components/AnswerDisplay";
 
 function App() {
   const [prompt, setPrompt] = useState("");
@@ -30,45 +32,24 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-white to-blue-100 flex flex-col items-center p-8">
-      <Motion.h1
-        className="text-4xl font-extrabold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600"
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-      >
-        Study Assistant (AI)
-      </Motion.h1>
+    <div className="relative min-h-screen flex flex-col items-center p-6 md:p-12">
+      <Background />
 
-      <Motion.textarea
-        className="w-full max-w-2xl h-36 p-4 border border-gray-300 rounded-2xl shadow-sm focus:ring-2 focus:ring-blue-400 focus:outline-none resize-none"
-        placeholder="Ask your question here..."
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value)}
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.1 }}
-      />
+      <main className="w-full max-w-5xl flex flex-col items-center z-10">
+        <Header />
 
-      <Motion.button
-        onClick={askAI}
-        disabled={loading}
-        className="mt-5 bg-blue-600 hover:bg-blue-700 transition-all text-white px-8 py-3 rounded-full shadow-lg flex items-center gap-2 disabled:opacity-70"
-        whileTap={{ scale: 0.95 }}
-      >
-        {loading ? <Loader2 className="animate-spin" size={20} /> : "Ask AI"}
-      </Motion.button>
+        <QuestionInput
+          prompt={prompt}
+          setPrompt={setPrompt}
+          askAI={askAI}
+          loading={loading}
+        />
 
-      <Motion.div
-        className="w-full max-w-2xl mt-10 p-6 bg-white rounded-2xl shadow-md border border-gray-100"
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2 }}
-      >
-        <h2 className="text-2xl font-semibold text-gray-800 mb-3">Answer:</h2>
-        <div className="text-gray-700 whitespace-pre-line leading-relaxed">
-          {loading ? "Thinking..." : answer || "Ask something to get started!"}
-        </div>
-      </Motion.div>
+        <AnswerDisplay
+          answer={answer}
+          loading={loading}
+        />
+      </main>
     </div>
   );
 }
