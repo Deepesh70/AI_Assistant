@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const Background = () => {
     return (
         <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#0f172a,#020617,#000000)]" />
 
             {/* Subtle floating orbs */}
             <motion.div
