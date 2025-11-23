@@ -5,6 +5,22 @@
   --color-dark-bg: #0f172a;
   --color-glass-border: rgba(255, 255, 255, 0.1);
   --color-glass-bg: rgba(30, 41, 59, 0.7);
+
+  --animate-gradient: gradient 8s ease infinite;
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
 }
 
 @layer base {
@@ -17,22 +33,13 @@
   .glass-panel {
     @apply backdrop-blur-xl bg-slate-900/60 border border-white/10 shadow-2xl;
   }
-  
+
   .glass-input {
     @apply bg-slate-800/50 border border-white/5 focus:border-indigo-500/50 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-400 bg-[length:200%_auto] animate-gradient;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-400 bg-[length:200%_auto];
+    animation: gradient 8s ease infinite;
   }
-}
-
-@keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.animate-gradient {
-  animation: gradient 8s ease infinite;
 }
